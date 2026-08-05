@@ -79,6 +79,16 @@ public class RequestResource {
                         .build();
             }
 
+            // Check if item already has a pending request — same item cannot be requested twice
+            List<RentalRequest> existing = RequestDao.findAll();
+            for (RentalRequest req : existing) {
+                if (req.getItemId().equals(dto.itemId) && "pending".equals(req.getStatus())) {
+                    return Response.status(Response.Status.CONFLICT)
+                            .entity(new ErrorResponse("Item already has a pending request — cannot request the same item twice"))
+                            .build();
+                }
+            }
+
             // Build the RentalRequest POJO — serialized by Jackson on return
             RentalRequest r = new RentalRequest();
             r.setRequestId(UUID.randomUUID().toString());
