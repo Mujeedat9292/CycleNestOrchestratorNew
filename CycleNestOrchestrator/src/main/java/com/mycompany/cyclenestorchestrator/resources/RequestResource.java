@@ -8,6 +8,7 @@ import com.mycompany.cyclenestorchestrator.model.ErrorResponse;
 import com.mycompany.cyclenestorchestrator.model.RentalRequest;
 import com.mycompany.cyclenestorchestrator.store.ItemStore;
 import com.mycompany.cyclenestorchestrator.store.UserStore;
+import java.util.List;
 
 import javax.ws.rs.*;
 import javax.ws.rs.core.MediaType;
